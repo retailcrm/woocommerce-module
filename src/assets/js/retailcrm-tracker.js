@@ -34,18 +34,36 @@ function startTrack(...trackerEvents)
 
     function sendProductView()
     {
-        let offerId = jQuery('.single_add_to_cart_button').val() || jQuery('input[name="product_id"]').val();
+        const productId = jQuery('.single_add_to_cart_button').val() || jQuery('input[name="product_id"]').val();
 
-        if (offerId) {
+        if (productId) {
             getCustomerInfo().then(function (customer) {
                 if (!customer?.externalId) {
                     return;
                 }
 
                 setTimeout(() => {
-                    ocapi.setCustomerSiteId(String(customer.externalId));
-                    ocapi.event('page_view', { offer_external_id:  offerId })
-                }, 1000)
+                    const variationInput = jQuery('input[name="variation_id"]').first();
+                    const sentOfferIds = new Set();
+
+                    const sendPageView = (offerId) => {
+                        const externalId = String(offerId);
+                        if (sentOfferIds.has(externalId)) {
+                            return;
+                        }
+
+                        sentOfferIds.add(externalId);
+                        ocapi.setCustomerSiteId(String(customer.externalId));
+                        ocapi.event('page_view', { offer_external_id: externalId });
+                    };
+
+                    variationInput.closest('form.variations_form').on('found_variation', (_, variation) => {
+                        sendPageView(variation.variation_id);
+                    });
+
+                    const variationId = variationInput.val();
+                    sendPageView(Number(variationId) > 0 ? variationId : productId);
+                }, 3000);
             });
         }
     }
