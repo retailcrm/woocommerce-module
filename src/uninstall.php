@@ -16,7 +16,7 @@
  *
  * @link       https://wordpress.org/plugins/woo-retailcrm/
  *
- * @version    5.0.18
+ * @version    5.0.19
  *
  * @package    RetailCRM
  */

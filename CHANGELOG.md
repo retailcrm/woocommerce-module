@@ -1,3 +1,6 @@
+## 2026-11-30 5.0.19
+* Send the selected product variation ID in the page_view tracking event
+
 ## 2026-09-17 5.0.18
 * Loyalty program support in block-based cart and checkout
 * Server-side validation of the charged bonuses count

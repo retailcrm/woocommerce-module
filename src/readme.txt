@@ -4,7 +4,7 @@ Tags: crm, marketing, e-com
 Requires PHP: 7.1
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 5.0.18
+Stable tag: 5.0.19
 License: MIT
 License URI: https://github.com/retailcrm/woocommerce-module/blob/master/LICENSE
 
@@ -46,6 +46,9 @@ Make sure you have a specific API key must for each store.
 2. A list of directories will pop up, in which you will have to set up delivery and payment methods, as well as order statuses. Check the "Unload leftovers" box if you want to unload leftovers from Simla.com to your store (for more details, see the description).
 
 == Changelog ==
+
+= 5.0.19 =
+* Send the selected product variation ID in the page_view tracking event
 
 = 5.0.18 =
 * Loyalty program support in block-based cart and checkout
